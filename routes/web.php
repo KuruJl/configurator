@@ -1,0 +1,22 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use Illuminate\Foundation\Application;
+use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
+
+// --- ДОБАВЬ ЭТИ ИМПОРТЫ ---
+use App\Http\Controllers\Api\CategoryController;
+use App\Http\Controllers\Api\ComponentController;
+use App\Http\Controllers\Api\AssemblyController;
+
+
+Route::prefix('api')->group(function () {
+    Route::get('/categories', [CategoryController::class, 'index']);
+    Route::post('/assemblies/check-compatibility', [AssemblyController::class, 'checkCompatibility']);
+    Route::get('/components', [ComponentController::class, 'index']);
+    Route::get('/components/{component}', [ComponentController::class, 'show']);
+});
+
+
+require __DIR__.'/auth.php';
