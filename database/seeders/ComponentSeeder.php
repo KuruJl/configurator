@@ -101,8 +101,9 @@ class ComponentSeeder extends Seeder
                     'dns_link' => $componentData['link'],
                     'category_id' => $category->id,
                     'manufacturer_id' => $manufacturer->id,
-                    'specifications' => json_encode($componentData['specifications']),
-                ]);
+                    'specifications' => is_array($componentData['specifications'])
+                    ? $componentData['specifications']
+                    : json_decode($componentData['specifications'], true),                ]);
             }
         }
         

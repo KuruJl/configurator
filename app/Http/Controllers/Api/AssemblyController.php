@@ -26,7 +26,7 @@ class AssemblyController extends Controller
         ]);
 
         // 4. Находим в базе все компоненты по их ID
-        $components = Component::with('category')->find($validated['component_ids']);
+        $components = Component::with('category')->whereIn('id', $validated['component_ids'])->get();
 
         // 5. Вызываем наш сервис для проверки!
         $errors = $compatibilityService->checkAssembly($components->all());
