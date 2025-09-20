@@ -8,12 +8,15 @@ export default {
         './storage/framework/views/*.php',
         './resources/views/**/*.blade.php',
         './resources/js/**/*.jsx',
+        "./resources/js/**/*.js",
     ],
 
     theme: {
         extend: {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                dela: ['"Dela Gothic One"', 'sans-serif'], 
+
             },
         },
     },
