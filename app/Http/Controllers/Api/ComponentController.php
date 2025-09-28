@@ -17,30 +17,53 @@ class ComponentController extends Controller
      * @return JsonResponse
      */
     public function index(Request $request): JsonResponse
-    {
-        // Создаем запрос к базе данных
-        $query = Component::query()->with('category', 'manufacturer');
+{
+    $query = Component::query()->with('manufacturer')->where('price', '>', 0);
 
-        // ПРОВЕРКА ФИЛЬТРА ПО КАТЕГОРИИ
-        // Если в URL есть параметр ?category=cpu, то фильтруем
-        if ($request->has('category')) {
-            $categorySlug = $request->query('category');
-            
-            // Находим категорию по ее 'slug' (например, 'protsessory')
-            $category = Category::where('slug', $categorySlug)->first();
-            
-            if ($category) {
-                // Если категория найдена, добавляем условие в наш запрос
-                $query->where('category_id', $category->id);
-            }
-        }
-        
-        // Выполняем запрос и отдаем результат с пагинацией (по 24 товара на страницу)
-        $components = $query->paginate(24);
-        
-        return response()->json($components);
+    // Фильтрация по категории (обязательная)
+    if ($request->has('category')) {
+        $category = Category::where('slug', $request->query('category'))->firstOrFail();
+        $query->where('category_id', $category->id);
+    } else {
+        // Если категория не указана, возвращаем ошибку или пустой массив
+        return response()->json(['data' => []]);
     }
 
+    // --- НОВАЯ ЛОГИКА ФИЛЬТРАЦИИ ---
+    // Фильтр по производителям (принимает массив ID)
+    if ($request->has('manufacturers')) {
+        $query->whereIn('manufacturer_id', $request->query('manufacturers'));
+    }
+
+    // Фильтр по характеристикам (сокет, линейка и т.д.)
+    if ($request->has('specs')) {
+        // specs будет массивом вида: ['Сокет' => 'AM5', 'Линейка' => 'Ryzen 7']
+        foreach ($request->query('specs') as $key => $value) {
+            // ->whereJsonContains() - магия Laravel для поиска в JSON-колонке
+            $query->whereJsonContains('specifications->' . $key, $value);
+        }
+    }
+    
+    // Поиск по названию
+    if ($request->has('search')) {
+        $query->where('name', 'LIKE', '%' . $request->query('search') . '%');
+    }
+    
+    // --- НОВАЯ ЛОГИКА СОРТИРОВКИ ---
+    $sortBy = $request->query('sort', 'popularity'); // По умолчанию - популярность
+    if ($sortBy === 'price_asc') {
+        $query->orderBy('price', 'asc');
+    } elseif ($sortBy === 'price_desc') {
+        $query->orderBy('price', 'desc');
+    }
+    // (Логику для 'popularity' можно будет добавить позже, пока сортируем по ID)
+    $query->orderBy('id', 'desc');
+    
+
+    $components = $query->get(); // Вернем пагинацию, но по 12 штук
+
+    return response()->json($components);
+}
     /**
      * Display the specified resource.
      *
