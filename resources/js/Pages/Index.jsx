@@ -63,7 +63,7 @@ export default function Index() {
     const closeModal = () => setIsModalOpen(false);
 
     return (
-        <main className='min-h-screen bg-[#8C0605] font-sans text-white'>
+        <main className='min-h-screen bg-[#3A4750] font-sans text-white'>
             <header className="w-full flex items-center font-dela justify-between px-16 py-8">
                 <a href="/" className="font-dela text-4xl [text-shadow:_-1px_-1px_0_#000,_1px_-1px_0_#000,_-1px_1px_0_#000,_1px_1px_0_#000]">
                     WPlace
@@ -77,18 +77,18 @@ export default function Index() {
 
             <div className="grid grid-cols-3 gap-12 px-16 mt-8">
                 
-                <div className="col-span-2 bg-white/60 p-8 rounded-2xl flex flex-col items-center">
-                    <div className="w-96 h-64 bg-black rounded-lg flex items-center justify-center text-6xl font-dela">
+                <div className="col-span-2 bg-[#3A4750] border-2  p-8 rounded-2xl flex flex-col items-center">
+                    <div className="w-96 h-64 cursor-auto border-2 rounded-lg flex items-center justify-center text-5xl font-dela">
                         Монитор
                     </div>
                     <div className="flex w-full justify-center gap-8 mt-40 font-dela">
-                        <div className="w-72 h-48 bg-black rounded-lg flex items-center justify-center text-4xl ">Клавиатура</div>
-                        <div className="w-72 h-48 bg-black rounded-lg flex items-center justify-center text-4xl ">Мышка</div>
-                        <div className="w-72 h-48 bg-black rounded-lg flex items-center justify-center text-4xl ">Наушники</div>
+                        <div className="w-72 h-48 border-2 rounded-lg flex items-center justify-center text-3xl ">Клавиатура</div>
+                        <div className="w-72 h-48 border-2 rounded-lg flex items-center justify-center text-3xl ">Мышка</div>
+                        <div className="w-72 h-48 border-2 rounded-lg flex items-center justify-center text-3xl ">Наушники</div>
                     </div>
                 </div>
 
-                <aside className="col-span-1 bg-[#380000]/60 p-8 rounded-2xl">
+                <aside className="col-span-1 bg-[#303841] p-8 rounded-2xl">
                     <h2 className="font-dela text-3xl text-center mb-4">Системный блок</h2>
                     <div className="relative mx-auto w-full max-w-sm">
                         <img src={korpusImage} alt="Схема корпуса ПК" className='w-full h-auto' />
@@ -122,6 +122,16 @@ export default function Index() {
                 categoryInfo={selectingCategory}
                 onComponentSelect={handleComponentSelect}
             />
+            <footer className="w-full flex items-center font-dela justify-between px-16 py-8">
+                <a href="/" className="font-dela text-4xl [text-shadow:_-1px_-1px_0_#000,_1px_-1px_0_#000,_-1px_1px_0_#000,_1px_1px_0_#000]">
+                    WPlace
+                </a>
+                <nav className="flex items-center space-x-12 text-2xl">
+                    <a href="/" className="hover:text-gray-300 transition-colors">Главная</a>
+                    <a href="#" className="hover:text-gray-300 transition-colors">Конфигуратор</a>
+                    <a href="#" className="hover:text-gray-300 transition-colors">Личный кабинет</a>
+                </nav>
+            </footer>
         </main>
     );
 }

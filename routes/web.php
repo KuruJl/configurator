@@ -11,7 +11,7 @@ use App\Http\Controllers\Api\ComponentController;
 use App\Http\Controllers\Api\AssemblyController;
 use App\Http\Controllers\Api\FilterController;
 
-Route::get('/configurator', function () {
+Route::get('/', function () {
     return Inertia::render('Index');
 });Route::prefix('api')->group(function () {
    
