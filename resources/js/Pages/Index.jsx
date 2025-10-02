@@ -77,16 +77,56 @@ export default function Index() {
 
             <div className="grid grid-cols-3 gap-12 px-16 mt-8">
                 
-                <div className="col-span-2 bg-[#3A4750] border-2  p-8 rounded-2xl flex flex-col items-center">
-                    <div className="w-96 h-64 cursor-auto border-2 rounded-lg flex items-center justify-center text-5xl font-dela">
-                        Монитор
-                    </div>
-                    <div className="flex w-full justify-center gap-8 mt-40 font-dela">
-                        <div className="w-72 h-48 border-2 rounded-lg flex items-center justify-center text-3xl ">Клавиатура</div>
-                        <div className="w-72 h-48 border-2 rounded-lg flex items-center justify-center text-3xl ">Мышка</div>
-                        <div className="w-72 h-48 border-2 rounded-lg flex items-center justify-center text-3xl ">Наушники</div>
-                    </div>
-                </div>
+            <div className="col-span-2 bg-[#3A4750] border-2 p-8 rounded-2xl flex flex-col items-center">
+    
+    {/* --- БЛОК МОНИТОРА --- */}
+    <div className="
+        w-96 h-64 border-2 rounded-lg flex items-center justify-center 
+        text-5xl font-dela 
+        cursor-pointer 
+        transition-all duration-300 ease-in-out 
+        hover:bg-[#4A5760] hover:border-sky-400 hover:scale-105
+    ">
+        Монитор
+    </div>
+    
+    <div className="flex w-full justify-center gap-8 mt-40 font-dela">
+        
+        {/* --- БЛОК КЛАВИАТУРЫ --- */}
+        <div className="
+            w-72 h-48 border-2 rounded-lg flex items-center justify-center 
+            text-3xl 
+            cursor-pointer 
+            transition-all duration-300 ease-in-out
+            hover:bg-[#4A5760] hover:border-sky-400 hover:scale-105
+        ">
+            Клавиатура
+        </div>
+
+        {/* --- БЛОК МЫШКИ --- */}
+        <div className="
+            w-72 h-48 border-2 rounded-lg flex items-center justify-center 
+            text-3xl 
+            cursor-pointer 
+            transition-all duration-300 ease-in-out 
+            hover:bg-[#4A5760] hover:border-sky-400 hover:scale-105
+        ">
+            Мышка
+        </div>
+
+        {/* --- БЛОК НАУШНИКОВ --- */}
+        <div className="
+            w-72 h-48 border-2 rounded-lg flex items-center justify-center 
+            text-3xl 
+            cursor-pointer 
+            transition-all duration-300 ease-in-out 
+            hover:bg-[#4A5760] hover:border-sky-400 hover:scale-105
+        ">
+            Наушники
+        </div>
+
+    </div>
+</div>
 
                 <aside className="col-span-1 bg-[#303841] p-8 rounded-2xl">
                     <h2 className="font-dela text-3xl text-center mb-4">Системный блок</h2>
